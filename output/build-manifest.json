@@ -18,7 +18,7 @@
       "input_rule_count": 3,
       "unique_rule_count": 3,
       "duplicate_rule_count": 0,
-      "srs_sha256": "a6df62301e936f1494d784d1cc55d52ef8454930bba0982e3b59e86201e7b03d",
+      "srs_sha256": "e548398a2cd313a4f1494c6c2631093610d8e5b9f9799c6860248114a95d5b9e",
       "links": {
         "raw": "https://raw.githubusercontent.com/OWNER/REPO/main/output/ads-tracking.srs",
         "jsdelivr": "https://cdn.jsdelivr.net/gh/OWNER/REPO@main/output/ads-tracking.srs",
@@ -30,7 +30,7 @@
           "host": "raw.githubusercontent.com",
           "format": "srs",
           "rules": 1,
-          "sha256": "b4577c0be9f56bb352a864dae752557cce1b15df2b8de3a1a0b9a84cc3e67d9f",
+          "sha256": "26ae2c23782ad32245a8b9c401de69cb88a4c2f6750e3032e38aed88fb15ffaa",
           "license_url": "https://github.com/KaringX/karing-ruleset",
           "attribution": ""
         },
@@ -63,7 +63,7 @@
       "input_rule_count": 6,
       "unique_rule_count": 4,
       "duplicate_rule_count": 2,
-      "srs_sha256": "a0eaa89305b117d4eecde54284d76954cb65ff1f10d56a5d040b001a993b466b",
+      "srs_sha256": "6b09d175e0c535b7243c6548e03bba722b9ed1e62e1b046cabb4b8987138d4ef",
       "links": {
         "raw": "https://raw.githubusercontent.com/OWNER/REPO/main/output/ads-telemetry.srs",
         "jsdelivr": "https://cdn.jsdelivr.net/gh/OWNER/REPO@main/output/ads-telemetry.srs",
@@ -75,7 +75,7 @@
           "host": "raw.githubusercontent.com",
           "format": "srs",
           "rules": 1,
-          "sha256": "3d57c6a66672d4f53fb99d505eb6b0553793a081cfb62456ee7cee38c3c8df3c",
+          "sha256": "a56d595465b45bc5b6a7e8fb1dfeb091a817d294ca07f2dee466f6ba8a5e6998",
           "license_url": "https://github.com/KaringX/karing-ruleset",
           "attribution": ""
         },
@@ -84,7 +84,7 @@
           "host": "raw.githubusercontent.com",
           "format": "srs",
           "rules": 1,
-          "sha256": "a124c00405de0e4284e34cff74611a768589756e7708b57d99af9a6bc3271531",
+          "sha256": "fc3669171ed2eab208d88012330cd304caa95a531c927cf564ba3c16a539457e",
           "license_url": "https://github.com/KaringX/karing-ruleset",
           "attribution": ""
         },
@@ -93,7 +93,7 @@
           "host": "raw.githubusercontent.com",
           "format": "srs",
           "rules": 1,
-          "sha256": "eb6f80f25b094defa242eaee8d52577974c75f439aeb646d4c78fd818348ff31",
+          "sha256": "52ac0d75d46cc62f39613d470d4ed03a953d47fb6dc367b86e180f574c1a4d64",
           "license_url": "https://github.com/KaringX/karing-ruleset",
           "attribution": ""
         },
@@ -102,7 +102,7 @@
           "host": "raw.githubusercontent.com",
           "format": "srs",
           "rules": 1,
-          "sha256": "3d57c6a66672d4f53fb99d505eb6b0553793a081cfb62456ee7cee38c3c8df3c",
+          "sha256": "a56d595465b45bc5b6a7e8fb1dfeb091a817d294ca07f2dee466f6ba8a5e6998",
           "license_url": "https://github.com/KaringX/karing-ruleset",
           "attribution": ""
         },
@@ -111,7 +111,7 @@
           "host": "raw.githubusercontent.com",
           "format": "srs",
           "rules": 1,
-          "sha256": "5b6d523f23ea7ec9d99a5d30d23ef4f7b0d66fbd93a271495c34bca63f6806a6",
+          "sha256": "5ed9fc39d3ecee17f878a4a6cdb7f93666387516836f41b546e29cac946dd250",
           "license_url": "https://github.com/KaringX/karing-ruleset",
           "attribution": ""
         },
@@ -120,7 +120,7 @@
           "host": "raw.githubusercontent.com",
           "format": "srs",
           "rules": 1,
-          "sha256": "3d57c6a66672d4f53fb99d505eb6b0553793a081cfb62456ee7cee38c3c8df3c",
+          "sha256": "a56d595465b45bc5b6a7e8fb1dfeb091a817d294ca07f2dee466f6ba8a5e6998",
           "license_url": "https://github.com/KaringX/karing-ruleset",
           "attribution": ""
         }
@@ -135,7 +135,7 @@
       "input_rule_count": 4,
       "unique_rule_count": 3,
       "duplicate_rule_count": 1,
-      "srs_sha256": "c3e20c817b8965840ca16fa2c699a08125eca72b7541f2d64260ee0f75418076",
+      "srs_sha256": "a7584d7b571c1ded5a6a5b5e2e812b078f8376d1282a0c64e5f45d24c7d6604c",
       "links": {
         "raw": "https://raw.githubusercontent.com/OWNER/REPO/main/output/nsfw.srs",
         "jsdelivr": "https://cdn.jsdelivr.net/gh/OWNER/REPO@main/output/nsfw.srs",
@@ -174,7 +174,7 @@
           "host": "raw.githubusercontent.com",
           "format": "srs",
           "rules": 1,
-          "sha256": "1d7b8f889584887512d1eb540e23d4d33d1f4e5c1a5c98d078693e1eb53c3035",
+          "sha256": "542f25357003ce2de92f3aec981da8dd61938ceb975aa9913b19067847ea94ad",
           "license_url": "https://github.com/KaringX/karing-ruleset",
           "attribution": ""
         }
@@ -189,7 +189,7 @@
       "input_rule_count": 1,
       "unique_rule_count": 1,
       "duplicate_rule_count": 0,
-      "srs_sha256": "be9b333c30a22af321400ef78de46aaac7f8669619a689b388805afd913c5e9f",
+      "srs_sha256": "85e88378fd31a4bcfd02f1ddb1cc03c76709769a493b8be5c56bad5dcf903eea",
       "links": {
         "raw": "https://raw.githubusercontent.com/OWNER/REPO/main/output/proxy.srs",
         "jsdelivr": "https://cdn.jsdelivr.net/gh/OWNER/REPO@main/output/proxy.srs",
@@ -201,7 +201,7 @@
           "host": "raw.githubusercontent.com",
           "format": "srs",
           "rules": 1,
-          "sha256": "be9b333c30a22af321400ef78de46aaac7f8669619a689b388805afd913c5e9f",
+          "sha256": "85e88378fd31a4bcfd02f1ddb1cc03c76709769a493b8be5c56bad5dcf903eea",
           "license_url": "https://github.com/KaringX/karing-ruleset",
           "attribution": ""
         }
