@@ -135,7 +135,7 @@
       "input_rule_count": 4,
       "unique_rule_count": 3,
       "duplicate_rule_count": 1,
-      "srs_sha256": "db8a8e619902e7a999166694470741213099a844afc569dd2078430b53dd99fa",
+      "srs_sha256": "a7584d7b571c1ded5a6a5b5e2e812b078f8376d1282a0c64e5f45d24c7d6604c",
       "links": {
         "raw": "https://raw.githubusercontent.com/OWNER/REPO/main/output/nsfw.srs",
         "jsdelivr": "https://cdn.jsdelivr.net/gh/OWNER/REPO@main/output/nsfw.srs",
@@ -174,7 +174,7 @@
           "host": "raw.githubusercontent.com",
           "format": "srs",
           "rules": 1,
-          "sha256": "d4cc6a9f7b865377a7d507d233d81e99f75d6f99401ab7319fb9080007655eac",
+          "sha256": "542f25357003ce2de92f3aec981da8dd61938ceb975aa9913b19067847ea94ad",
           "license_url": "https://github.com/KaringX/karing-ruleset",
           "attribution": ""
         }
