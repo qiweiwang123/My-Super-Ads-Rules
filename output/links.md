@@ -35,7 +35,7 @@ Geosite 广告与设备遥测、诊断上报域名合集
 | jsDelivr | <https://cdn.jsdelivr.net/gh/OWNER/REPO@main/output/ads-telemetry.srs> |
 | fastly | <https://fastly.jsdelivr.net/gh/OWNER/REPO@main/output/ads-telemetry.srs> |
 
-规则数：4 · 来源：6 个
+规则数：5 · 来源：6 个
 
 ```json
 {
