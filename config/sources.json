@@ -86,6 +86,41 @@
       ]
     },
     {
+      "name": "中国区综合屏蔽",
+      "output_name": "ads-cn",
+      "description": "合并 AdRules、anti-AD、10007、217heidai 中国区综合广告与追踪规则",
+      "sources": [
+        {
+          "name": "China AdRules",
+          "url": "https://raw.githubusercontent.com/razaxq/dns-blocklists-sing-box/rule-set/chn-adrules.srs",
+          "format": "auto",
+          "enabled": true,
+          "license_url": "https://github.com/razaxq/dns-blocklists-sing-box"
+        },
+        {
+          "name": "China Anti-AD",
+          "url": "https://raw.githubusercontent.com/razaxq/dns-blocklists-sing-box/rule-set/chn-anti-ad.srs",
+          "format": "auto",
+          "enabled": true,
+          "license_url": "https://github.com/razaxq/dns-blocklists-sing-box"
+        },
+        {
+          "name": "10007 Auto",
+          "url": "https://raw.githubusercontent.com/razaxq/dns-blocklists-sing-box/rule-set/chn-10007.srs",
+          "format": "auto",
+          "enabled": true,
+          "license_url": "https://github.com/razaxq/dns-blocklists-sing-box"
+        },
+        {
+          "name": "217heidai AdBlock",
+          "url": "https://raw.githubusercontent.com/razaxq/dns-blocklists-sing-box/rule-set/chn-217heidai.srs",
+          "format": "auto",
+          "enabled": true,
+          "license_url": "https://github.com/razaxq/dns-blocklists-sing-box"
+        }
+      ]
+    },
+    {
       "name": "国内手机厂商追踪",
       "output_name": "tracker-cn-oem",
       "description": "合并 HaGeZi 小米、vivo、OPPO/Realme、华为、Apple 追踪域名规则",
@@ -205,6 +240,76 @@
         {
           "name": "Stalkerware",
           "url": "https://raw.githubusercontent.com/razaxq/dns-blocklists-sing-box/rule-set/stalkerware.srs",
+          "format": "auto",
+          "enabled": true,
+          "license_url": "https://github.com/razaxq/dns-blocklists-sing-box"
+        }
+      ]
+    },
+    {
+      "name": "Windows 追踪与遥测",
+      "output_name": "tracker-windows",
+      "description": "合并 WindowsSpyBlocker 与 HaGeZi Windows/Office 追踪遥测规则",
+      "sources": [
+        {
+          "name": "WindowsSpyBlocker Spy",
+          "url": "https://raw.githubusercontent.com/razaxq/dns-blocklists-sing-box/rule-set/windows-spy-blocker.srs",
+          "format": "auto",
+          "enabled": true,
+          "license_url": "https://github.com/razaxq/dns-blocklists-sing-box"
+        },
+        {
+          "name": "HaGeZi Tracker Windows",
+          "url": "https://raw.githubusercontent.com/razaxq/dns-blocklists-sing-box/rule-set/hagezi-tracker-windows.srs",
+          "format": "auto",
+          "enabled": true,
+          "license_url": "https://github.com/razaxq/dns-blocklists-sing-box"
+        }
+      ]
+    },
+    {
+      "name": "挖矿·赌博·诈骗·钓鱼综合屏蔽",
+      "output_name": "risk-blocking",
+      "description": "合并赌博、诈骗、钓鱼、挖矿等高风险与恶意域名规则",
+      "sources": [
+        {
+          "name": "HaGeZi Gambling Mini",
+          "url": "https://raw.githubusercontent.com/razaxq/dns-blocklists-sing-box/rule-set/hagezi-gambling-mini.srs",
+          "format": "auto",
+          "enabled": true,
+          "license_url": "https://github.com/razaxq/dns-blocklists-sing-box"
+        },
+        {
+          "name": "ShadowWhisperer Scam",
+          "url": "https://raw.githubusercontent.com/razaxq/dns-blocklists-sing-box/rule-set/shadowwhisperer-scam.srs",
+          "format": "auto",
+          "enabled": true,
+          "license_url": "https://github.com/razaxq/dns-blocklists-sing-box"
+        },
+        {
+          "name": "Security Phishing",
+          "url": "https://raw.githubusercontent.com/razaxq/dns-blocklists-sing-box/rule-set/security-phishing.srs",
+          "format": "auto",
+          "enabled": true,
+          "license_url": "https://github.com/razaxq/dns-blocklists-sing-box"
+        },
+        {
+          "name": "Scam Blocklist",
+          "url": "https://raw.githubusercontent.com/razaxq/dns-blocklists-sing-box/rule-set/scam-blocklist.srs",
+          "format": "auto",
+          "enabled": true,
+          "license_url": "https://github.com/razaxq/dns-blocklists-sing-box"
+        },
+        {
+          "name": "Phishing Army",
+          "url": "https://raw.githubusercontent.com/razaxq/dns-blocklists-sing-box/rule-set/phishing-army.srs",
+          "format": "auto",
+          "enabled": true,
+          "license_url": "https://github.com/razaxq/dns-blocklists-sing-box"
+        },
+        {
+          "name": "NoCoin",
+          "url": "https://raw.githubusercontent.com/razaxq/dns-blocklists-sing-box/rule-set/nocoin.srs",
           "format": "auto",
           "enabled": true,
           "license_url": "https://github.com/razaxq/dns-blocklists-sing-box"
