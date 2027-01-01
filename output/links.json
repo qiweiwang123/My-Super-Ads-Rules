@@ -22,6 +22,15 @@
       }
     },
     {
+      "name": "中国区综合屏蔽",
+      "output_name": "ads-cn",
+      "links": {
+        "raw": "https://raw.githubusercontent.com/OWNER/REPO/main/output/ads-cn.srs",
+        "jsdelivr": "https://cdn.jsdelivr.net/gh/OWNER/REPO@main/output/ads-cn.srs",
+        "fastly": "https://fastly.jsdelivr.net/gh/OWNER/REPO@main/output/ads-cn.srs"
+      }
+    },
+    {
       "name": "国内手机厂商追踪",
       "output_name": "tracker-cn-oem",
       "links": {
@@ -46,6 +55,24 @@
         "raw": "https://raw.githubusercontent.com/OWNER/REPO/main/output/tracker-other.srs",
         "jsdelivr": "https://cdn.jsdelivr.net/gh/OWNER/REPO@main/output/tracker-other.srs",
         "fastly": "https://fastly.jsdelivr.net/gh/OWNER/REPO@main/output/tracker-other.srs"
+      }
+    },
+    {
+      "name": "Windows 追踪与遥测",
+      "output_name": "tracker-windows",
+      "links": {
+        "raw": "https://raw.githubusercontent.com/OWNER/REPO/main/output/tracker-windows.srs",
+        "jsdelivr": "https://cdn.jsdelivr.net/gh/OWNER/REPO@main/output/tracker-windows.srs",
+        "fastly": "https://fastly.jsdelivr.net/gh/OWNER/REPO@main/output/tracker-windows.srs"
+      }
+    },
+    {
+      "name": "挖矿·赌博·诈骗·钓鱼综合屏蔽",
+      "output_name": "risk-blocking",
+      "links": {
+        "raw": "https://raw.githubusercontent.com/OWNER/REPO/main/output/risk-blocking.srs",
+        "jsdelivr": "https://cdn.jsdelivr.net/gh/OWNER/REPO@main/output/risk-blocking.srs",
+        "fastly": "https://fastly.jsdelivr.net/gh/OWNER/REPO@main/output/risk-blocking.srs"
       }
     },
     {

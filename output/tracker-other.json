@@ -196966,9 +196966,7 @@
         "zzaoea.costacrociere.it",
         "zzqyxd.smartpozyczka.pl",
         "zzsqqx.shopjapan.co.jp"
-      ]
-    },
-    {
+      ],
       "domain_regex": [
         ".*\\.0001-metrics1-data-hicloud-com\\.geac\\.dbankedge\\.cn",
         ".*\\.0001-metrics1-drcn-dt-dbankcloud-cn\\.geac\\.dbankedge\\.cn",

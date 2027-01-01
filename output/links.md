@@ -48,6 +48,29 @@ Geosite 广告与设备遥测、诊断上报域名合集
 }
 ```
 
+## 中国区综合屏蔽（`ads-cn`）
+
+合并 AdRules、anti-AD、10007、217heidai 中国区综合广告与追踪规则
+
+| 线路 | 地址 |
+| --- | --- |
+| 原始 raw | <https://raw.githubusercontent.com/OWNER/REPO/main/output/ads-cn.srs> |
+| jsDelivr | <https://cdn.jsdelivr.net/gh/OWNER/REPO@main/output/ads-cn.srs> |
+| fastly | <https://fastly.jsdelivr.net/gh/OWNER/REPO@main/output/ads-cn.srs> |
+
+规则数：4 · 来源：4 个
+
+```json
+{
+  "tag": "ads-cn",
+  "type": "remote",
+  "format": "binary",
+  "url": "https://fastly.jsdelivr.net/gh/OWNER/REPO@main/output/ads-cn.srs",
+  "download_detour": "direct",
+  "update_interval": "24h"
+}
+```
+
 ## 国内手机厂商追踪（`tracker-cn-oem`）
 
 合并 HaGeZi 小米、vivo、OPPO/Realme、华为、Apple 追踪域名规则
@@ -104,7 +127,7 @@ Geosite 广告与设备遥测、诊断上报域名合集
 | jsDelivr | <https://cdn.jsdelivr.net/gh/OWNER/REPO@main/output/tracker-other.srs> |
 | fastly | <https://fastly.jsdelivr.net/gh/OWNER/REPO@main/output/tracker-other.srs> |
 
-规则数：3 · 来源：4 个
+规则数：2 · 来源：4 个
 
 ```json
 {
@@ -112,6 +135,52 @@ Geosite 广告与设备遥测、诊断上报域名合集
   "type": "remote",
   "format": "binary",
   "url": "https://fastly.jsdelivr.net/gh/OWNER/REPO@main/output/tracker-other.srs",
+  "download_detour": "direct",
+  "update_interval": "24h"
+}
+```
+
+## Windows 追踪与遥测（`tracker-windows`）
+
+合并 WindowsSpyBlocker 与 HaGeZi Windows/Office 追踪遥测规则
+
+| 线路 | 地址 |
+| --- | --- |
+| 原始 raw | <https://raw.githubusercontent.com/OWNER/REPO/main/output/tracker-windows.srs> |
+| jsDelivr | <https://cdn.jsdelivr.net/gh/OWNER/REPO@main/output/tracker-windows.srs> |
+| fastly | <https://fastly.jsdelivr.net/gh/OWNER/REPO@main/output/tracker-windows.srs> |
+
+规则数：2 · 来源：2 个
+
+```json
+{
+  "tag": "tracker-windows",
+  "type": "remote",
+  "format": "binary",
+  "url": "https://fastly.jsdelivr.net/gh/OWNER/REPO@main/output/tracker-windows.srs",
+  "download_detour": "direct",
+  "update_interval": "24h"
+}
+```
+
+## 挖矿·赌博·诈骗·钓鱼综合屏蔽（`risk-blocking`）
+
+合并赌博、诈骗、钓鱼、挖矿等高风险与恶意域名规则
+
+| 线路 | 地址 |
+| --- | --- |
+| 原始 raw | <https://raw.githubusercontent.com/OWNER/REPO/main/output/risk-blocking.srs> |
+| jsDelivr | <https://cdn.jsdelivr.net/gh/OWNER/REPO@main/output/risk-blocking.srs> |
+| fastly | <https://fastly.jsdelivr.net/gh/OWNER/REPO@main/output/risk-blocking.srs> |
+
+规则数：4 · 来源：6 个
+
+```json
+{
+  "tag": "risk-blocking",
+  "type": "remote",
+  "format": "binary",
+  "url": "https://fastly.jsdelivr.net/gh/OWNER/REPO@main/output/risk-blocking.srs",
   "download_detour": "direct",
   "update_interval": "24h"
 }

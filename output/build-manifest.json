@@ -1,7 +1,7 @@
 {
   "format": "sing-box rule-set",
   "generated_by": "srs-auto-merge/1.1",
-  "group_count": 8,
+  "group_count": 11,
   "skipped_groups": [],
   "links": {
     "repo": "OWNER/REPO",
@@ -122,6 +122,60 @@
           "rules": 1,
           "sha256": "6b775039da0273c73c2114eabe4105ba59ce79b40e11278b30984c1f2789cfa5",
           "license_url": "https://github.com/KaringX/karing-ruleset",
+          "attribution": ""
+        }
+      ]
+    },
+    {
+      "name": "中国区综合屏蔽",
+      "description": "合并 AdRules、anti-AD、10007、217heidai 中国区综合广告与追踪规则",
+      "output_name": "ads-cn",
+      "output_version": 5,
+      "source_count": 4,
+      "input_rule_count": 4,
+      "unique_rule_count": 4,
+      "duplicate_rule_count": 0,
+      "srs_sha256": "d3dca2312fe4160430d1ac2c15725032b11961e33eadba9cc82e4d68eeb7f83d",
+      "links": {
+        "raw": "https://raw.githubusercontent.com/OWNER/REPO/main/output/ads-cn.srs",
+        "jsdelivr": "https://cdn.jsdelivr.net/gh/OWNER/REPO@main/output/ads-cn.srs",
+        "fastly": "https://fastly.jsdelivr.net/gh/OWNER/REPO@main/output/ads-cn.srs"
+      },
+      "sources": [
+        {
+          "name": "China AdRules",
+          "host": "raw.githubusercontent.com",
+          "format": "srs",
+          "rules": 1,
+          "sha256": "ad62fb7afeb53ebd4aa41b149ce609c23402203b6720da6da7084605aeef948b",
+          "license_url": "https://github.com/razaxq/dns-blocklists-sing-box",
+          "attribution": ""
+        },
+        {
+          "name": "China Anti-AD",
+          "host": "raw.githubusercontent.com",
+          "format": "srs",
+          "rules": 1,
+          "sha256": "5440950e6d8a44492bba03204f4daf135f60cb040f937b830a352792cf4b7102",
+          "license_url": "https://github.com/razaxq/dns-blocklists-sing-box",
+          "attribution": ""
+        },
+        {
+          "name": "10007 Auto",
+          "host": "raw.githubusercontent.com",
+          "format": "srs",
+          "rules": 1,
+          "sha256": "5cb6ae110b70a3c63cfac4ca446d901773d83b24e65cbcb9a16ff80eb5e813aa",
+          "license_url": "https://github.com/razaxq/dns-blocklists-sing-box",
+          "attribution": ""
+        },
+        {
+          "name": "217heidai AdBlock",
+          "host": "raw.githubusercontent.com",
+          "format": "srs",
+          "rules": 1,
+          "sha256": "02c83be0cf66d3482559a286e811a3919d64529cabbf7765f27ba80d64c24c9c",
+          "license_url": "https://github.com/razaxq/dns-blocklists-sing-box",
           "attribution": ""
         }
       ]
@@ -267,10 +321,10 @@
       "output_name": "tracker-other",
       "output_version": 5,
       "source_count": 4,
-      "input_rule_count": 5,
-      "unique_rule_count": 3,
+      "input_rule_count": 4,
+      "unique_rule_count": 2,
       "duplicate_rule_count": 2,
-      "srs_sha256": "d8565af459a78a1dff404b06f2f6b184040ea0f84af3b75dbadbba6e92a81499",
+      "srs_sha256": "2d00291ac3e2ab60dc958ace4fc022d0b4d4c357b6afc3cd33796a534f84d805",
       "links": {
         "raw": "https://raw.githubusercontent.com/OWNER/REPO/main/output/tracker-other.srs",
         "jsdelivr": "https://cdn.jsdelivr.net/gh/OWNER/REPO@main/output/tracker-other.srs",
@@ -299,7 +353,7 @@
           "name": "Mullvad Privacy",
           "host": "raw.githubusercontent.com",
           "format": "srs",
-          "rules": 2,
+          "rules": 1,
           "sha256": "cf9674dcc61bfca313c0fab489e70887003326b3882484c1fe6ddda16008917c",
           "license_url": "https://github.com/razaxq/dns-blocklists-sing-box",
           "attribution": ""
@@ -310,6 +364,114 @@
           "format": "srs",
           "rules": 1,
           "sha256": "a483fcaeebb4a11e1f6ead6446200dcd99b2478d2071bacde94ca95bb86553aa",
+          "license_url": "https://github.com/razaxq/dns-blocklists-sing-box",
+          "attribution": ""
+        }
+      ]
+    },
+    {
+      "name": "Windows 追踪与遥测",
+      "description": "合并 WindowsSpyBlocker 与 HaGeZi Windows/Office 追踪遥测规则",
+      "output_name": "tracker-windows",
+      "output_version": 5,
+      "source_count": 2,
+      "input_rule_count": 2,
+      "unique_rule_count": 2,
+      "duplicate_rule_count": 0,
+      "srs_sha256": "2e2143229ac2bd626bdcef95a51a5942f91b0ac06ae8065404799472f32d645a",
+      "links": {
+        "raw": "https://raw.githubusercontent.com/OWNER/REPO/main/output/tracker-windows.srs",
+        "jsdelivr": "https://cdn.jsdelivr.net/gh/OWNER/REPO@main/output/tracker-windows.srs",
+        "fastly": "https://fastly.jsdelivr.net/gh/OWNER/REPO@main/output/tracker-windows.srs"
+      },
+      "sources": [
+        {
+          "name": "WindowsSpyBlocker Spy",
+          "host": "raw.githubusercontent.com",
+          "format": "srs",
+          "rules": 1,
+          "sha256": "8e9b7e18b60bb0ec28fcc53496f4d54c78d42bcbc505e3342e877d69691014e7",
+          "license_url": "https://github.com/razaxq/dns-blocklists-sing-box",
+          "attribution": ""
+        },
+        {
+          "name": "HaGeZi Tracker Windows",
+          "host": "raw.githubusercontent.com",
+          "format": "srs",
+          "rules": 1,
+          "sha256": "0e4bbf6fbf8ad259b781471df9488d3d9778e3f2d3101d9b2423b5bb8672fc20",
+          "license_url": "https://github.com/razaxq/dns-blocklists-sing-box",
+          "attribution": ""
+        }
+      ]
+    },
+    {
+      "name": "挖矿·赌博·诈骗·钓鱼综合屏蔽",
+      "description": "合并赌博、诈骗、钓鱼、挖矿等高风险与恶意域名规则",
+      "output_name": "risk-blocking",
+      "output_version": 5,
+      "source_count": 6,
+      "input_rule_count": 6,
+      "unique_rule_count": 4,
+      "duplicate_rule_count": 2,
+      "srs_sha256": "5c026b8c01927d1415d0c183eba54686b000199c4594248051cdd7ccc3892259",
+      "links": {
+        "raw": "https://raw.githubusercontent.com/OWNER/REPO/main/output/risk-blocking.srs",
+        "jsdelivr": "https://cdn.jsdelivr.net/gh/OWNER/REPO@main/output/risk-blocking.srs",
+        "fastly": "https://fastly.jsdelivr.net/gh/OWNER/REPO@main/output/risk-blocking.srs"
+      },
+      "sources": [
+        {
+          "name": "HaGeZi Gambling Mini",
+          "host": "raw.githubusercontent.com",
+          "format": "srs",
+          "rules": 1,
+          "sha256": "23029e7ebced433deb7fd710bf71beffc2980c598864deb9e591c90c6037ecee",
+          "license_url": "https://github.com/razaxq/dns-blocklists-sing-box",
+          "attribution": ""
+        },
+        {
+          "name": "ShadowWhisperer Scam",
+          "host": "raw.githubusercontent.com",
+          "format": "srs",
+          "rules": 1,
+          "sha256": "b8d7b33958a07d69ccf2656d7c4d33374a311c5e686184a20b24b9a3a42dac0e",
+          "license_url": "https://github.com/razaxq/dns-blocklists-sing-box",
+          "attribution": ""
+        },
+        {
+          "name": "Security Phishing",
+          "host": "raw.githubusercontent.com",
+          "format": "srs",
+          "rules": 1,
+          "sha256": "c867236557c31f31cc4bd7b0701534a0bc329b70bf259d8d485fb9113fc39347",
+          "license_url": "https://github.com/razaxq/dns-blocklists-sing-box",
+          "attribution": ""
+        },
+        {
+          "name": "Scam Blocklist",
+          "host": "raw.githubusercontent.com",
+          "format": "srs",
+          "rules": 1,
+          "sha256": "53a1da630b01d5a114535b1a20cad6256fd422e4d88e5f11e58e80b28af214f9",
+          "license_url": "https://github.com/razaxq/dns-blocklists-sing-box",
+          "attribution": ""
+        },
+        {
+          "name": "Phishing Army",
+          "host": "raw.githubusercontent.com",
+          "format": "srs",
+          "rules": 1,
+          "sha256": "179bb42b2ba34f2fddc42a2b0548da183672f64a4f07a8f7287998b948c9c83c",
+          "license_url": "https://github.com/razaxq/dns-blocklists-sing-box",
+          "attribution": ""
+        },
+        {
+          "name": "NoCoin",
+          "host": "raw.githubusercontent.com",
+          "format": "srs",
+          "rules": 1,
+          "sha256": "c6002f5d4935d2901816a2559e9e7e1e1bb2f6cd082e12d841d96e9d8d308ec5",
           "license_url": "https://github.com/razaxq/dns-blocklists-sing-box",
           "attribution": ""
         }
