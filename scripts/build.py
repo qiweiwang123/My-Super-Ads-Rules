@@ -81,58 +81,99 @@ def safe_host(url: str) -> str:
 
 
 
+def adguard_regex_from_body(body: str) -> str:
+    escaped: list[str] = []
+    for ch in body:
+        if ch == "*":
+            escaped.append(".*")
+        elif ch in "\\.+?()[]{}|^$":
+            escaped.append("\\" + ch)
+        else:
+            escaped.append(ch)
+    return "".join(escaped)
+
+
 def decode_adguard_document(data: bytes, name: str) -> dict[str, Any]:
-    """Fallback for binary SRS v2 files whose only matcher is AdGuard domains."""
+    """Decode SRS v2 AdGuard matcher into standard sing-box source rules."""
     try:
         if len(data) < 6 or data[:3] != b"SRS" or data[3] != 2:
             raise ValueError("only SRS v2 AdGuard matcher payloads are supported")
         decompressor = zlib.decompressobj()
-        payload = decompressor.decompress(data[4:], 16 * 1024 * 1024)
-        if len(payload) > 16 * 1024 * 1024 or decompressor.unconsumed_tail:
-            raise ValueError("Decompressed payload exceeds 16 MiB safety limit")
+        payload = decompressor.decompress(data[4:], 64 * 1024 * 1024)
+        if len(payload) > 64 * 1024 * 1024 or decompressor.unconsumed_tail:
+            raise ValueError("Decompressed payload exceeds 64 MiB safety limit")
         if not decompressor.eof or decompressor.unused_data:
             raise ValueError("Incomplete payload or trailing compressed bytes")
         reader = Decoder(payload)
         rule_count = reader.varint()
-        if rule_count != 1:
-            raise ValueError(f"expected one rule, got {rule_count}")
-        rule = reader.rule()
+        if rule_count < 1 or rule_count > len(payload):
+            raise ValueError("invalid rule count")
+        rules = [reader.rule() for _ in range(rule_count)]
         if reader.pos != len(payload):
             raise ValueError("unparsed payload bytes remain")
     except (ValueError, IndexError, zlib.error) as exc:
         raise BuildError(f"{name}: failed to decode AdGuard SRS: {exc}") from exc
-    if set(rule) != {"adguard_domain"} or rule.get("invert"):
-        raise BuildError(f"{name}: unsupported AdGuard rule shape; refusing to alter semantics")
-    patterns = rule["adguard_domain"]
-    suffixes: set[str] = set()
-    keywords: set[str] = set()
-    regexes: set[str] = set()
-    for pattern in patterns:
-        if not isinstance(pattern, str) or not pattern or any(ch.isspace() for ch in pattern):
-            raise BuildError(f"{name}: invalid AdGuard domain pattern")
-        if pattern.startswith("||") and pattern.endswith("^"):
-            body = pattern[2:-1]
-            if not body or "*" in body or any(ch in body for ch in "|^"):
-                raise BuildError(f"{name}: unsupported anchored AdGuard pattern {pattern!r}")
-            suffixes.add(body)
-        elif not any(ch in pattern for ch in "|^"):
-            if "*" in pattern:
-                # AdGuard here uses bare hostname/wildcard fragments; match anywhere in the domain.
-                regexes.add("".join(".*" if ch == "*" else ("\\" + ch if ch in r"\.+?()[]{}" else ch) for ch in pattern))
+
+    def convert(rule: dict[str, Any]) -> dict[str, Any]:
+        if rule.get("type") == "logical":
+            result: dict[str, Any] = {
+                "type": "logical",
+                "mode": rule["mode"],
+                "rules": [convert(child) for child in rule["rules"]],
+            }
+            if rule.get("invert"):
+                result["invert"] = True
+            return result
+        allowed = {"adguard_domain", "domain_regex", "invert"}
+        if set(rule) - allowed or "adguard_domain" not in rule:
+            raise BuildError(f"{name}: unsupported AdGuard default rule fields; refusing to alter semantics")
+        suffixes: set[str] = set()
+        keywords: set[str] = set()
+        regexes: set[str] = set(rule.get("domain_regex", []))
+        for pattern in rule["adguard_domain"]:
+            if not isinstance(pattern, str) or not pattern or any(ch.isspace() for ch in pattern):
+                raise BuildError(f"{name}: invalid AdGuard domain pattern")
+            is_suffix = pattern.startswith("||")
+            has_start = not is_suffix and pattern.startswith("|")
+            body = pattern[2:] if is_suffix else (pattern[1:] if has_start else pattern)
+            has_end = body.endswith("^")
+            if has_end:
+                body = body[:-1]
+            if not body or any(ch in body for ch in "|^"):
+                raise BuildError(f"{name}: unsupported AdGuard pattern {pattern!r}")
+            if is_suffix and has_end and "*" not in body and not body.startswith(".") and not body.endswith("."):
+                suffixes.add(body)
+            elif not is_suffix and not has_start and not has_end:
+                if "*" in body:
+                    regexes.add(adguard_regex_from_body(body))
+                else:
+                    keywords.add(body)
+            elif not is_suffix and not has_start and has_end:
+                regexes.add(adguard_regex_from_body(body) + "$")
+            elif is_suffix and has_end:
+                regexes.add("(?:^|\\.)" + adguard_regex_from_body(body) + "$")
+            elif is_suffix:
+                regexes.add("(?:^|\\.)" + adguard_regex_from_body(body))
+            elif has_start:
+                regexes.add("^" + adguard_regex_from_body(body) + ("$" if has_end else ""))
             else:
-                keywords.add(pattern)
-        else:
-            raise BuildError(f"{name}: unsupported AdGuard pattern {pattern!r}")
-    rules: list[dict[str, Any]] = []
-    if suffixes:
-        rules.append({"domain_suffix": sorted(suffixes)})
-    if keywords:
-        rules.append({"domain_keyword": sorted(keywords)})
-    if regexes:
-        rules.append({"domain_regex": sorted(regexes)})
-    if not rules:
-        raise BuildError(f"{name}: AdGuard SRS contains no usable patterns")
-    return {"version": 2, "rules": rules}
+                raise BuildError(f"{name}: unsupported AdGuard pattern {pattern!r}")
+        result: dict[str, Any] = {}
+        if suffixes:
+            result["domain_suffix"] = sorted(suffixes)
+        if keywords:
+            result["domain_keyword"] = sorted(keywords)
+        if regexes:
+            result["domain_regex"] = sorted(regexes)
+        if not result:
+            raise BuildError(f"{name}: AdGuard rule contains no usable domain conditions")
+        if rule.get("invert"):
+            result["invert"] = True
+        return result
+
+    return {"version": 2, "rules": [convert(rule) for rule in rules]}
+
+
 def uvarint(value: int) -> bytes:
     result = bytearray()
     while value >= 128:
