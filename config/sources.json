@@ -92,35 +92,35 @@
       "sources": [
         {
           "name": "HaGeZi Tracker Xiaomi",
-          "url": "https://cdn.jsdelivr.net/gh/razaxq/dns-blocklists-sing-box@rule-set/hagezi-tracker-xiaomi.srs",
+          "url": "https://raw.githubusercontent.com/razaxq/dns-blocklists-sing-box/rule-set/hagezi-tracker-xiaomi.srs",
           "format": "auto",
           "enabled": true,
           "license_url": "https://github.com/razaxq/dns-blocklists-sing-box"
         },
         {
           "name": "HaGeZi Tracker Vivo",
-          "url": "https://cdn.jsdelivr.net/gh/razaxq/dns-blocklists-sing-box@rule-set/hagezi-tracker-vivo.srs",
+          "url": "https://raw.githubusercontent.com/razaxq/dns-blocklists-sing-box/rule-set/hagezi-tracker-vivo.srs",
           "format": "auto",
           "enabled": true,
           "license_url": "https://github.com/razaxq/dns-blocklists-sing-box"
         },
         {
           "name": "HaGeZi Tracker OPPO Realme",
-          "url": "https://cdn.jsdelivr.net/gh/razaxq/dns-blocklists-sing-box@rule-set/hagezi-tracker-oppo-realme.srs",
+          "url": "https://raw.githubusercontent.com/razaxq/dns-blocklists-sing-box/rule-set/hagezi-tracker-oppo-realme.srs",
           "format": "auto",
           "enabled": true,
           "license_url": "https://github.com/razaxq/dns-blocklists-sing-box"
         },
         {
           "name": "HaGeZi Tracker Huawei",
-          "url": "https://cdn.jsdelivr.net/gh/razaxq/dns-blocklists-sing-box@rule-set/hagezi-tracker-huawei.srs",
+          "url": "https://raw.githubusercontent.com/razaxq/dns-blocklists-sing-box/rule-set/hagezi-tracker-huawei.srs",
           "format": "auto",
           "enabled": true,
           "license_url": "https://github.com/razaxq/dns-blocklists-sing-box"
         },
         {
           "name": "HaGeZi Tracker Apple",
-          "url": "https://cdn.jsdelivr.net/gh/razaxq/dns-blocklists-sing-box@rule-set/hagezi-tracker-apple.srs",
+          "url": "https://raw.githubusercontent.com/razaxq/dns-blocklists-sing-box/rule-set/hagezi-tracker-apple.srs",
           "format": "auto",
           "enabled": true,
           "license_url": "https://github.com/razaxq/dns-blocklists-sing-box"
@@ -134,42 +134,42 @@
       "sources": [
         {
           "name": "HaGeZi Tracker TikTok Extended",
-          "url": "https://cdn.jsdelivr.net/gh/razaxq/dns-blocklists-sing-box@rule-set/hagezi-tracker-tiktok-extended.srs",
+          "url": "https://raw.githubusercontent.com/razaxq/dns-blocklists-sing-box/rule-set/hagezi-tracker-tiktok-extended.srs",
           "format": "auto",
           "enabled": true,
           "license_url": "https://github.com/razaxq/dns-blocklists-sing-box"
         },
         {
           "name": "HaGeZi Tracker TikTok",
-          "url": "https://cdn.jsdelivr.net/gh/razaxq/dns-blocklists-sing-box@rule-set/hagezi-tracker-tiktok.srs",
+          "url": "https://raw.githubusercontent.com/razaxq/dns-blocklists-sing-box/rule-set/hagezi-tracker-tiktok.srs",
           "format": "auto",
           "enabled": true,
           "license_url": "https://github.com/razaxq/dns-blocklists-sing-box"
         },
         {
           "name": "HaGeZi Tracker Samsung",
-          "url": "https://cdn.jsdelivr.net/gh/razaxq/dns-blocklists-sing-box@rule-set/hagezi-tracker-samsung.srs",
+          "url": "https://raw.githubusercontent.com/razaxq/dns-blocklists-sing-box/rule-set/hagezi-tracker-samsung.srs",
           "format": "auto",
           "enabled": true,
           "license_url": "https://github.com/razaxq/dns-blocklists-sing-box"
         },
         {
           "name": "HaGeZi Tracker Roku",
-          "url": "https://cdn.jsdelivr.net/gh/razaxq/dns-blocklists-sing-box@rule-set/hagezi-tracker-roku.srs",
+          "url": "https://raw.githubusercontent.com/razaxq/dns-blocklists-sing-box/rule-set/hagezi-tracker-roku.srs",
           "format": "auto",
           "enabled": true,
           "license_url": "https://github.com/razaxq/dns-blocklists-sing-box"
         },
         {
           "name": "HaGeZi Tracker LG webOS",
-          "url": "https://cdn.jsdelivr.net/gh/razaxq/dns-blocklists-sing-box@rule-set/hagezi-tracker-lg-webos.srs",
+          "url": "https://raw.githubusercontent.com/razaxq/dns-blocklists-sing-box/rule-set/hagezi-tracker-lg-webos.srs",
           "format": "auto",
           "enabled": true,
           "license_url": "https://github.com/razaxq/dns-blocklists-sing-box"
         },
         {
           "name": "HaGeZi Tracker Amazon",
-          "url": "https://cdn.jsdelivr.net/gh/razaxq/dns-blocklists-sing-box@rule-set/hagezi-tracker-amazon.srs",
+          "url": "https://raw.githubusercontent.com/razaxq/dns-blocklists-sing-box/rule-set/hagezi-tracker-amazon.srs",
           "format": "auto",
           "enabled": true,
           "license_url": "https://github.com/razaxq/dns-blocklists-sing-box"
@@ -183,28 +183,28 @@
       "sources": [
         {
           "name": "Frogeye Firstparty",
-          "url": "https://cdn.jsdelivr.net/gh/razaxq/dns-blocklists-sing-box@rule-set/frogeye-firstparty.srs",
+          "url": "https://raw.githubusercontent.com/razaxq/dns-blocklists-sing-box/rule-set/frogeye-firstparty.srs",
           "format": "auto",
           "enabled": true,
           "license_url": "https://github.com/razaxq/dns-blocklists-sing-box"
         },
         {
           "name": "ShadowWhisperer Tracking",
-          "url": "https://cdn.jsdelivr.net/gh/razaxq/dns-blocklists-sing-box@rule-set/shadowwhisperer-tracking.srs",
+          "url": "https://raw.githubusercontent.com/razaxq/dns-blocklists-sing-box/rule-set/shadowwhisperer-tracking.srs",
           "format": "auto",
           "enabled": true,
           "license_url": "https://github.com/razaxq/dns-blocklists-sing-box"
         },
         {
           "name": "Mullvad Privacy",
-          "url": "https://cdn.jsdelivr.net/gh/razaxq/dns-blocklists-sing-box@rule-set/mullvad-privacy.srs",
+          "url": "https://raw.githubusercontent.com/razaxq/dns-blocklists-sing-box/rule-set/mullvad-privacy.srs",
           "format": "auto",
           "enabled": true,
           "license_url": "https://github.com/razaxq/dns-blocklists-sing-box"
         },
         {
           "name": "Stalkerware",
-          "url": "https://cdn.jsdelivr.net/gh/razaxq/dns-blocklists-sing-box@rule-set/stalkerware.srs",
+          "url": "https://raw.githubusercontent.com/razaxq/dns-blocklists-sing-box/rule-set/stalkerware.srs",
           "format": "auto",
           "enabled": true,
           "license_url": "https://github.com/razaxq/dns-blocklists-sing-box"
