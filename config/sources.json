@@ -41,7 +41,7 @@
       "output_name": "ads-telemetry",
       "description": "Geosite 广告与设备遥测、诊断上报域名合集",
       "sources": [
-         {
+        {
           "name": "KaringX category-telemetry",
           "url": "https://raw.githubusercontent.com/KaringX/karing-ruleset/sing/geo/geosite/category-telemetry.srs",
           "format": "auto",
@@ -85,7 +85,133 @@
         }
       ]
     },
-   {
+    {
+      "name": "国内手机厂商追踪",
+      "output_name": "tracker-cn-oem",
+      "description": "合并 HaGeZi 小米、vivo、OPPO/Realme、华为、Apple 追踪域名规则",
+      "sources": [
+        {
+          "name": "HaGeZi Tracker Xiaomi",
+          "url": "https://cdn.jsdelivr.net/gh/razaxq/dns-blocklists-sing-box@rule-set/hagezi-tracker-xiaomi.srs",
+          "format": "auto",
+          "enabled": true,
+          "license_url": "https://github.com/razaxq/dns-blocklists-sing-box"
+        },
+        {
+          "name": "HaGeZi Tracker Vivo",
+          "url": "https://cdn.jsdelivr.net/gh/razaxq/dns-blocklists-sing-box@rule-set/hagezi-tracker-vivo.srs",
+          "format": "auto",
+          "enabled": true,
+          "license_url": "https://github.com/razaxq/dns-blocklists-sing-box"
+        },
+        {
+          "name": "HaGeZi Tracker OPPO Realme",
+          "url": "https://cdn.jsdelivr.net/gh/razaxq/dns-blocklists-sing-box@rule-set/hagezi-tracker-oppo-realme.srs",
+          "format": "auto",
+          "enabled": true,
+          "license_url": "https://github.com/razaxq/dns-blocklists-sing-box"
+        },
+        {
+          "name": "HaGeZi Tracker Huawei",
+          "url": "https://cdn.jsdelivr.net/gh/razaxq/dns-blocklists-sing-box@rule-set/hagezi-tracker-huawei.srs",
+          "format": "auto",
+          "enabled": true,
+          "license_url": "https://github.com/razaxq/dns-blocklists-sing-box"
+        },
+        {
+          "name": "HaGeZi Tracker Apple",
+          "url": "https://cdn.jsdelivr.net/gh/razaxq/dns-blocklists-sing-box@rule-set/hagezi-tracker-apple.srs",
+          "format": "auto",
+          "enabled": true,
+          "license_url": "https://github.com/razaxq/dns-blocklists-sing-box"
+        }
+      ]
+    },
+    {
+      "name": "国外厂商追踪",
+      "output_name": "tracker-global-oem",
+      "description": "合并 HaGeZi TikTok Extended、TikTok、Samsung、Roku、LG webOS、Amazon 追踪域名规则",
+      "sources": [
+        {
+          "name": "HaGeZi Tracker TikTok Extended",
+          "url": "https://cdn.jsdelivr.net/gh/razaxq/dns-blocklists-sing-box@rule-set/hagezi-tracker-tiktok-extended.srs",
+          "format": "auto",
+          "enabled": true,
+          "license_url": "https://github.com/razaxq/dns-blocklists-sing-box"
+        },
+        {
+          "name": "HaGeZi Tracker TikTok",
+          "url": "https://cdn.jsdelivr.net/gh/razaxq/dns-blocklists-sing-box@rule-set/hagezi-tracker-tiktok.srs",
+          "format": "auto",
+          "enabled": true,
+          "license_url": "https://github.com/razaxq/dns-blocklists-sing-box"
+        },
+        {
+          "name": "HaGeZi Tracker Samsung",
+          "url": "https://cdn.jsdelivr.net/gh/razaxq/dns-blocklists-sing-box@rule-set/hagezi-tracker-samsung.srs",
+          "format": "auto",
+          "enabled": true,
+          "license_url": "https://github.com/razaxq/dns-blocklists-sing-box"
+        },
+        {
+          "name": "HaGeZi Tracker Roku",
+          "url": "https://cdn.jsdelivr.net/gh/razaxq/dns-blocklists-sing-box@rule-set/hagezi-tracker-roku.srs",
+          "format": "auto",
+          "enabled": true,
+          "license_url": "https://github.com/razaxq/dns-blocklists-sing-box"
+        },
+        {
+          "name": "HaGeZi Tracker LG webOS",
+          "url": "https://cdn.jsdelivr.net/gh/razaxq/dns-blocklists-sing-box@rule-set/hagezi-tracker-lg-webos.srs",
+          "format": "auto",
+          "enabled": true,
+          "license_url": "https://github.com/razaxq/dns-blocklists-sing-box"
+        },
+        {
+          "name": "HaGeZi Tracker Amazon",
+          "url": "https://cdn.jsdelivr.net/gh/razaxq/dns-blocklists-sing-box@rule-set/hagezi-tracker-amazon.srs",
+          "format": "auto",
+          "enabled": true,
+          "license_url": "https://github.com/razaxq/dns-blocklists-sing-box"
+        }
+      ]
+    },
+    {
+      "name": "其它知名追踪域名",
+      "output_name": "tracker-other",
+      "description": "合并 Frogeye Firstparty、ShadowWhisperer Tracking、Mullvad Privacy、Stalkerware 追踪域名规则",
+      "sources": [
+        {
+          "name": "Frogeye Firstparty",
+          "url": "https://cdn.jsdelivr.net/gh/razaxq/dns-blocklists-sing-box@rule-set/frogeye-firstparty.srs",
+          "format": "auto",
+          "enabled": true,
+          "license_url": "https://github.com/razaxq/dns-blocklists-sing-box"
+        },
+        {
+          "name": "ShadowWhisperer Tracking",
+          "url": "https://cdn.jsdelivr.net/gh/razaxq/dns-blocklists-sing-box@rule-set/shadowwhisperer-tracking.srs",
+          "format": "auto",
+          "enabled": true,
+          "license_url": "https://github.com/razaxq/dns-blocklists-sing-box"
+        },
+        {
+          "name": "Mullvad Privacy",
+          "url": "https://cdn.jsdelivr.net/gh/razaxq/dns-blocklists-sing-box@rule-set/mullvad-privacy.srs",
+          "format": "auto",
+          "enabled": true,
+          "license_url": "https://github.com/razaxq/dns-blocklists-sing-box"
+        },
+        {
+          "name": "Stalkerware",
+          "url": "https://cdn.jsdelivr.net/gh/razaxq/dns-blocklists-sing-box@rule-set/stalkerware.srs",
+          "format": "auto",
+          "enabled": true,
+          "license_url": "https://github.com/razaxq/dns-blocklists-sing-box"
+        }
+      ]
+    },
+    {
       "name": "成人内容代理",
       "output_name": "nsfw",
       "description": "合并 KaringX 多源成人内容规则，命中后走指定代理节点",
@@ -153,7 +279,7 @@
       "output_name": "direct",
       "description": "中国域名与中国 IP，命中后直连",
       "sources": [
-       {
+        {
           "name": "KaringX cn domains",
           "url": "https://raw.githubusercontent.com/KaringX/karing-ruleset/sing/geo/geosite/cn.srs",
           "format": "auto",
