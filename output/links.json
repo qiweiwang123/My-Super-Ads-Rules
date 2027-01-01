@@ -22,6 +22,33 @@
       }
     },
     {
+      "name": "国内手机厂商追踪",
+      "output_name": "tracker-cn-oem",
+      "links": {
+        "raw": "https://raw.githubusercontent.com/OWNER/REPO/main/output/tracker-cn-oem.srs",
+        "jsdelivr": "https://cdn.jsdelivr.net/gh/OWNER/REPO@main/output/tracker-cn-oem.srs",
+        "fastly": "https://fastly.jsdelivr.net/gh/OWNER/REPO@main/output/tracker-cn-oem.srs"
+      }
+    },
+    {
+      "name": "国外厂商追踪",
+      "output_name": "tracker-global-oem",
+      "links": {
+        "raw": "https://raw.githubusercontent.com/OWNER/REPO/main/output/tracker-global-oem.srs",
+        "jsdelivr": "https://cdn.jsdelivr.net/gh/OWNER/REPO@main/output/tracker-global-oem.srs",
+        "fastly": "https://fastly.jsdelivr.net/gh/OWNER/REPO@main/output/tracker-global-oem.srs"
+      }
+    },
+    {
+      "name": "其它知名追踪域名",
+      "output_name": "tracker-other",
+      "links": {
+        "raw": "https://raw.githubusercontent.com/OWNER/REPO/main/output/tracker-other.srs",
+        "jsdelivr": "https://cdn.jsdelivr.net/gh/OWNER/REPO@main/output/tracker-other.srs",
+        "fastly": "https://fastly.jsdelivr.net/gh/OWNER/REPO@main/output/tracker-other.srs"
+      }
+    },
+    {
       "name": "成人内容代理",
       "output_name": "nsfw",
       "links": {

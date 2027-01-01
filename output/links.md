@@ -48,6 +48,75 @@ Geosite 广告与设备遥测、诊断上报域名合集
 }
 ```
 
+## 国内手机厂商追踪（`tracker-cn-oem`）
+
+合并 HaGeZi 小米、vivo、OPPO/Realme、华为、Apple 追踪域名规则
+
+| 线路 | 地址 |
+| --- | --- |
+| 原始 raw | <https://raw.githubusercontent.com/OWNER/REPO/main/output/tracker-cn-oem.srs> |
+| jsDelivr | <https://cdn.jsdelivr.net/gh/OWNER/REPO@main/output/tracker-cn-oem.srs> |
+| fastly | <https://fastly.jsdelivr.net/gh/OWNER/REPO@main/output/tracker-cn-oem.srs> |
+
+规则数：1 · 来源：5 个
+
+```json
+{
+  "tag": "tracker-cn-oem",
+  "type": "remote",
+  "format": "binary",
+  "url": "https://fastly.jsdelivr.net/gh/OWNER/REPO@main/output/tracker-cn-oem.srs",
+  "download_detour": "direct",
+  "update_interval": "24h"
+}
+```
+
+## 国外厂商追踪（`tracker-global-oem`）
+
+合并 HaGeZi TikTok Extended、TikTok、Samsung、Roku、LG webOS、Amazon 追踪域名规则
+
+| 线路 | 地址 |
+| --- | --- |
+| 原始 raw | <https://raw.githubusercontent.com/OWNER/REPO/main/output/tracker-global-oem.srs> |
+| jsDelivr | <https://cdn.jsdelivr.net/gh/OWNER/REPO@main/output/tracker-global-oem.srs> |
+| fastly | <https://fastly.jsdelivr.net/gh/OWNER/REPO@main/output/tracker-global-oem.srs> |
+
+规则数：1 · 来源：6 个
+
+```json
+{
+  "tag": "tracker-global-oem",
+  "type": "remote",
+  "format": "binary",
+  "url": "https://fastly.jsdelivr.net/gh/OWNER/REPO@main/output/tracker-global-oem.srs",
+  "download_detour": "direct",
+  "update_interval": "24h"
+}
+```
+
+## 其它知名追踪域名（`tracker-other`）
+
+合并 Frogeye Firstparty、ShadowWhisperer Tracking、Mullvad Privacy、Stalkerware 追踪域名规则
+
+| 线路 | 地址 |
+| --- | --- |
+| 原始 raw | <https://raw.githubusercontent.com/OWNER/REPO/main/output/tracker-other.srs> |
+| jsDelivr | <https://cdn.jsdelivr.net/gh/OWNER/REPO@main/output/tracker-other.srs> |
+| fastly | <https://fastly.jsdelivr.net/gh/OWNER/REPO@main/output/tracker-other.srs> |
+
+规则数：3 · 来源：4 个
+
+```json
+{
+  "tag": "tracker-other",
+  "type": "remote",
+  "format": "binary",
+  "url": "https://fastly.jsdelivr.net/gh/OWNER/REPO@main/output/tracker-other.srs",
+  "download_detour": "direct",
+  "update_interval": "24h"
+}
+```
+
 ## 成人内容代理（`nsfw`）
 
 合并 KaringX 多源成人内容规则，命中后走指定代理节点

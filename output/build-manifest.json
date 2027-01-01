@@ -1,7 +1,7 @@
 {
   "format": "sing-box rule-set",
   "generated_by": "srs-auto-merge/1.1",
-  "group_count": 5,
+  "group_count": 8,
   "skipped_groups": [],
   "links": {
     "repo": "OWNER/REPO",
@@ -122,6 +122,195 @@
           "rules": 1,
           "sha256": "6b775039da0273c73c2114eabe4105ba59ce79b40e11278b30984c1f2789cfa5",
           "license_url": "https://github.com/KaringX/karing-ruleset",
+          "attribution": ""
+        }
+      ]
+    },
+    {
+      "name": "国内手机厂商追踪",
+      "description": "合并 HaGeZi 小米、vivo、OPPO/Realme、华为、Apple 追踪域名规则",
+      "output_name": "tracker-cn-oem",
+      "output_version": 5,
+      "source_count": 5,
+      "input_rule_count": 5,
+      "unique_rule_count": 1,
+      "duplicate_rule_count": 4,
+      "srs_sha256": "8b15bcb8fb696b5cd9b308b4ec0764ae262916d9aa52f1f5b039d0930d20d12c",
+      "links": {
+        "raw": "https://raw.githubusercontent.com/OWNER/REPO/main/output/tracker-cn-oem.srs",
+        "jsdelivr": "https://cdn.jsdelivr.net/gh/OWNER/REPO@main/output/tracker-cn-oem.srs",
+        "fastly": "https://fastly.jsdelivr.net/gh/OWNER/REPO@main/output/tracker-cn-oem.srs"
+      },
+      "sources": [
+        {
+          "name": "HaGeZi Tracker Xiaomi",
+          "host": "raw.githubusercontent.com",
+          "format": "srs",
+          "rules": 1,
+          "sha256": "3dfe464e322208427f01fa031b059128e4dc3523a69b6e6c6199671bc4c8aadb",
+          "license_url": "https://github.com/razaxq/dns-blocklists-sing-box",
+          "attribution": ""
+        },
+        {
+          "name": "HaGeZi Tracker Vivo",
+          "host": "raw.githubusercontent.com",
+          "format": "srs",
+          "rules": 1,
+          "sha256": "fa00f98c1db20f6b93119ade036c0970dd5d9d67c677052d4b956f19c15ccf8e",
+          "license_url": "https://github.com/razaxq/dns-blocklists-sing-box",
+          "attribution": ""
+        },
+        {
+          "name": "HaGeZi Tracker OPPO Realme",
+          "host": "raw.githubusercontent.com",
+          "format": "srs",
+          "rules": 1,
+          "sha256": "93f32fbf4f1f75e2b7eb1a2065efdab1291bae6cb5a158df0d3fd8da69eaeef6",
+          "license_url": "https://github.com/razaxq/dns-blocklists-sing-box",
+          "attribution": ""
+        },
+        {
+          "name": "HaGeZi Tracker Huawei",
+          "host": "raw.githubusercontent.com",
+          "format": "srs",
+          "rules": 1,
+          "sha256": "5451807b421d0431ab74eaaf7b89a790ab4bce413e15e06087e9835663849654",
+          "license_url": "https://github.com/razaxq/dns-blocklists-sing-box",
+          "attribution": ""
+        },
+        {
+          "name": "HaGeZi Tracker Apple",
+          "host": "raw.githubusercontent.com",
+          "format": "srs",
+          "rules": 1,
+          "sha256": "87001cdfc3bc7c089db1f546cea39c5ccf0b9efbc00dc171683ec4a255ea3bc0",
+          "license_url": "https://github.com/razaxq/dns-blocklists-sing-box",
+          "attribution": ""
+        }
+      ]
+    },
+    {
+      "name": "国外厂商追踪",
+      "description": "合并 HaGeZi TikTok Extended、TikTok、Samsung、Roku、LG webOS、Amazon 追踪域名规则",
+      "output_name": "tracker-global-oem",
+      "output_version": 5,
+      "source_count": 6,
+      "input_rule_count": 6,
+      "unique_rule_count": 1,
+      "duplicate_rule_count": 5,
+      "srs_sha256": "37d6ccc532212eb39f1eaae4ade8b1ea2751c60312b3cbb5e437e533c37ec2e4",
+      "links": {
+        "raw": "https://raw.githubusercontent.com/OWNER/REPO/main/output/tracker-global-oem.srs",
+        "jsdelivr": "https://cdn.jsdelivr.net/gh/OWNER/REPO@main/output/tracker-global-oem.srs",
+        "fastly": "https://fastly.jsdelivr.net/gh/OWNER/REPO@main/output/tracker-global-oem.srs"
+      },
+      "sources": [
+        {
+          "name": "HaGeZi Tracker TikTok Extended",
+          "host": "raw.githubusercontent.com",
+          "format": "srs",
+          "rules": 1,
+          "sha256": "6add626de93cca7c2d88fbc1c3dfb7e9de72897649f8d97d446e5b5097c883a5",
+          "license_url": "https://github.com/razaxq/dns-blocklists-sing-box",
+          "attribution": ""
+        },
+        {
+          "name": "HaGeZi Tracker TikTok",
+          "host": "raw.githubusercontent.com",
+          "format": "srs",
+          "rules": 1,
+          "sha256": "d1ee786f22551cc42b7164e069a7df43d00d83552cee636f7d92544dcdf9a0d6",
+          "license_url": "https://github.com/razaxq/dns-blocklists-sing-box",
+          "attribution": ""
+        },
+        {
+          "name": "HaGeZi Tracker Samsung",
+          "host": "raw.githubusercontent.com",
+          "format": "srs",
+          "rules": 1,
+          "sha256": "33868c8fa8bf9819fc2dd7fa666ab6a04364fe9c0e94cef070bc6748d9d2af2d",
+          "license_url": "https://github.com/razaxq/dns-blocklists-sing-box",
+          "attribution": ""
+        },
+        {
+          "name": "HaGeZi Tracker Roku",
+          "host": "raw.githubusercontent.com",
+          "format": "srs",
+          "rules": 1,
+          "sha256": "6f6a66ebb5783346876ea8c1e92a48ed634150a069f1c668bff883d703d00fb0",
+          "license_url": "https://github.com/razaxq/dns-blocklists-sing-box",
+          "attribution": ""
+        },
+        {
+          "name": "HaGeZi Tracker LG webOS",
+          "host": "raw.githubusercontent.com",
+          "format": "srs",
+          "rules": 1,
+          "sha256": "0e9d6477e1ffb0c4ba5251f7b229b75b5b1ff4191edea0d07f69693b1fd5ed5b",
+          "license_url": "https://github.com/razaxq/dns-blocklists-sing-box",
+          "attribution": ""
+        },
+        {
+          "name": "HaGeZi Tracker Amazon",
+          "host": "raw.githubusercontent.com",
+          "format": "srs",
+          "rules": 1,
+          "sha256": "d79e71008a21b2ee422beae6aeb044545edea56fc29fd307629be20be095b6f1",
+          "license_url": "https://github.com/razaxq/dns-blocklists-sing-box",
+          "attribution": ""
+        }
+      ]
+    },
+    {
+      "name": "其它知名追踪域名",
+      "description": "合并 Frogeye Firstparty、ShadowWhisperer Tracking、Mullvad Privacy、Stalkerware 追踪域名规则",
+      "output_name": "tracker-other",
+      "output_version": 5,
+      "source_count": 4,
+      "input_rule_count": 5,
+      "unique_rule_count": 3,
+      "duplicate_rule_count": 2,
+      "srs_sha256": "d8565af459a78a1dff404b06f2f6b184040ea0f84af3b75dbadbba6e92a81499",
+      "links": {
+        "raw": "https://raw.githubusercontent.com/OWNER/REPO/main/output/tracker-other.srs",
+        "jsdelivr": "https://cdn.jsdelivr.net/gh/OWNER/REPO@main/output/tracker-other.srs",
+        "fastly": "https://fastly.jsdelivr.net/gh/OWNER/REPO@main/output/tracker-other.srs"
+      },
+      "sources": [
+        {
+          "name": "Frogeye Firstparty",
+          "host": "raw.githubusercontent.com",
+          "format": "srs",
+          "rules": 1,
+          "sha256": "a255bdf7ac2207fc9aa62c9a72565c4c5da846f52e2cbb0079f8c2b38d3b4283",
+          "license_url": "https://github.com/razaxq/dns-blocklists-sing-box",
+          "attribution": ""
+        },
+        {
+          "name": "ShadowWhisperer Tracking",
+          "host": "raw.githubusercontent.com",
+          "format": "srs",
+          "rules": 1,
+          "sha256": "4c3d5284feab17f8f57b4c05ddee70adefb7ecf3146e6aa06b447c0db2edf5a9",
+          "license_url": "https://github.com/razaxq/dns-blocklists-sing-box",
+          "attribution": ""
+        },
+        {
+          "name": "Mullvad Privacy",
+          "host": "raw.githubusercontent.com",
+          "format": "srs",
+          "rules": 2,
+          "sha256": "cf9674dcc61bfca313c0fab489e70887003326b3882484c1fe6ddda16008917c",
+          "license_url": "https://github.com/razaxq/dns-blocklists-sing-box",
+          "attribution": ""
+        },
+        {
+          "name": "Stalkerware",
+          "host": "raw.githubusercontent.com",
+          "format": "srs",
+          "rules": 1,
+          "sha256": "a483fcaeebb4a11e1f6ead6446200dcd99b2478d2071bacde94ca95bb86553aa",
+          "license_url": "https://github.com/razaxq/dns-blocklists-sing-box",
           "attribution": ""
         }
       ]
