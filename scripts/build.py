@@ -19,8 +19,11 @@ import hashlib
 import json
 import os
 import re
+import struct
 import subprocess
 import sys
+import zlib
+from collections import deque
 import tempfile
 import urllib.error
 import urllib.parse
@@ -77,6 +80,294 @@ def safe_host(url: str) -> str:
     return urllib.parse.urlsplit(url).hostname or "unknown host"
 
 
+
+def decode_adguard_document(data: bytes, name: str) -> dict[str, Any]:
+    """Fallback for binary SRS v2 files whose only matcher is AdGuard domains."""
+    try:
+        if len(data) < 6 or data[:3] != b"SRS" or data[3] != 2:
+            raise ValueError("only SRS v2 AdGuard matcher payloads are supported")
+        decompressor = zlib.decompressobj()
+        payload = decompressor.decompress(data[4:], 16 * 1024 * 1024)
+        if len(payload) > 16 * 1024 * 1024 or decompressor.unconsumed_tail:
+            raise ValueError("Decompressed payload exceeds 16 MiB safety limit")
+        if not decompressor.eof or decompressor.unused_data:
+            raise ValueError("Incomplete payload or trailing compressed bytes")
+        reader = Decoder(payload)
+        rule_count = reader.varint()
+        if rule_count != 1:
+            raise ValueError(f"expected one rule, got {rule_count}")
+        rule = reader.rule()
+        if reader.pos != len(payload):
+            raise ValueError("unparsed payload bytes remain")
+    except (ValueError, IndexError, zlib.error) as exc:
+        raise BuildError(f"{name}: failed to decode AdGuard SRS: {exc}") from exc
+    if set(rule) != {"adguard_domain"} or rule.get("invert"):
+        raise BuildError(f"{name}: unsupported AdGuard rule shape; refusing to alter semantics")
+    patterns = rule["adguard_domain"]
+    suffixes: set[str] = set()
+    keywords: set[str] = set()
+    regexes: set[str] = set()
+    for pattern in patterns:
+        if not isinstance(pattern, str) or not pattern or any(ch.isspace() for ch in pattern):
+            raise BuildError(f"{name}: invalid AdGuard domain pattern")
+        if pattern.startswith("||") and pattern.endswith("^"):
+            body = pattern[2:-1]
+            if not body or "*" in body or any(ch in body for ch in "|^"):
+                raise BuildError(f"{name}: unsupported anchored AdGuard pattern {pattern!r}")
+            suffixes.add(body)
+        elif not any(ch in pattern for ch in "|^"):
+            if "*" in pattern:
+                # AdGuard here uses bare hostname/wildcard fragments; match anywhere in the domain.
+                regexes.add("".join(".*" if ch == "*" else ("\\" + ch if ch in r"\.+?()[]{}" else ch) for ch in pattern))
+            else:
+                keywords.add(pattern)
+        else:
+            raise BuildError(f"{name}: unsupported AdGuard pattern {pattern!r}")
+    rules: list[dict[str, Any]] = []
+    if suffixes:
+        rules.append({"domain_suffix": sorted(suffixes)})
+    if keywords:
+        rules.append({"domain_keyword": sorted(keywords)})
+    if regexes:
+        rules.append({"domain_regex": sorted(regexes)})
+    if not rules:
+        raise BuildError(f"{name}: AdGuard SRS contains no usable patterns")
+    return {"version": 2, "rules": rules}
+def uvarint(value: int) -> bytes:
+    result = bytearray()
+    while value >= 128:
+        result.append((value & 127) | 128)
+        value >>= 7
+    result.append(value)
+    return bytes(result)
+
+
+def pack_words(words: list[int]) -> bytes:
+    return uvarint(len(words)) + b''.join(struct.pack('>Q', value) for value in words)
+
+
+def set_bit(words: list[int], index: int) -> None:
+    while len(words) <= index // 64:
+        words.append(0)
+    words[index // 64] |= 1 << (index % 64)
+
+
+def build_set(keys: list[bytes]) -> bytes:
+    keys = sorted(set(keys))
+    if not keys:
+        raise ValueError('Empty matcher is not expected in this file')
+    leaves: list[int] = []
+    bitmap: list[int] = []
+    labels = bytearray()
+    queue = [(0, len(keys), 0)]
+    bit_index = 0
+    node = 0
+    while node < len(queue):
+        start, end, column = queue[node]
+        if column == len(keys[start]):
+            start += 1
+            set_bit(leaves, node)
+        while start < end:
+            first = start
+            label = keys[first][column]
+            while start < end and keys[start][column] == label:
+                start += 1
+            queue.append((first, start, column + 1))
+            labels.append(label)
+            bit_index += 1
+        set_bit(bitmap, bit_index)
+        bit_index += 1
+        node += 1
+    return b'\0' + pack_words(leaves) + pack_words(bitmap) + uvarint(len(labels)) + labels
+
+
+def restore_adguard(key: bytes) -> str:
+    value = key.decode('utf-8')[::-1]
+    if not value:
+        raise ValueError('Empty AdGuard key')
+    prefix = ''
+    if value.startswith('\r'):
+        value = value[1:]
+    elif value.startswith('\n'):
+        value = value[1:]
+        prefix = '||'
+    else:
+        prefix = '|'
+    if value.endswith('\b'):
+        value = value[:-1]
+        suffix = ''
+    else:
+        suffix = '^'
+    return prefix + value + suffix
+
+
+def encode_adguard(value: str) -> bytes:
+    is_suffix = value.startswith('||')
+    has_start = not is_suffix and value.startswith('|')
+    if is_suffix:
+        value = value[2:]
+    elif has_start:
+        value = value[1:]
+    has_end = value.endswith('^')
+    if has_end:
+        value = value[:-1]
+    if is_suffix:
+        value = '\n' + value
+    elif not has_start:
+        value = '\r' + value
+    if not has_end:
+        value = value.removesuffix('.') + '\b'
+    return value[::-1].encode('utf-8')
+
+
+class Decoder:
+    def __init__(self, payload: bytes):
+        self.data = payload
+        self.pos = 0
+        self.matcher_checks: list[dict] = []
+
+    def read(self, count: int) -> bytes:
+        if count < 0 or self.pos + count > len(self.data):
+            raise ValueError(f'Unexpected EOF at {self.pos}, reading {count} bytes')
+        value = self.data[self.pos:self.pos + count]
+        self.pos += count
+        return value
+
+    def byte(self) -> int:
+        return self.read(1)[0]
+
+    def boolean(self) -> bool:
+        value = self.byte()
+        if value not in (0, 1):
+            raise ValueError(f'Invalid boolean: {value}')
+        return bool(value)
+
+    def varint(self) -> int:
+        value = 0
+        for index in range(10):
+            byte = self.byte()
+            value |= (byte & 127) << (7 * index)
+            if byte < 128:
+                return value
+        raise ValueError('Invalid unsigned varint')
+
+    def words(self) -> list[int]:
+        return [struct.unpack('>Q', self.read(8))[0] for _ in range(self.varint())]
+
+    def strings(self) -> list[str]:
+        return [self.read(self.varint()).decode('utf-8') for _ in range(self.varint())]
+
+    def matcher(self) -> list[bytes]:
+        start = self.pos
+        version = self.byte()
+        if version != 0:
+            raise ValueError(f'Unknown matcher version: {version}')
+        leaves = self.words()
+        bitmap = self.words()
+        labels = self.read(self.varint())
+        one_count = sum(word.bit_count() for word in bitmap)
+        last_one = max((index * 64 + word.bit_length() - 1 for index, word in enumerate(bitmap) if word), default=-1)
+        zero_count = last_one + 1 - one_count
+        if one_count != zero_count + 1 or len(labels) != zero_count:
+            raise ValueError('Malformed succinct matcher')
+
+        def bit(words: list[int], index: int) -> int:
+            return ((words[index // 64] >> (index % 64)) & 1) if index // 64 < len(words) else 0
+
+        prefixes = deque([b''])
+        keys: list[bytes] = []
+        node = 0
+        bit_index = 0
+        label_index = 0
+        while prefixes:
+            prefix = prefixes.popleft()
+            if bit(leaves, node):
+                keys.append(prefix)
+            while not bit(bitmap, bit_index):
+                if label_index >= len(labels) or bit_index > last_one:
+                    raise ValueError('Malformed matcher traversal')
+                prefixes.append(prefix + bytes([labels[label_index]]))
+                label_index += 1
+                bit_index += 1
+            bit_index += 1
+            node += 1
+        if node != one_count or label_index != len(labels) or bit_index != last_one + 1:
+            raise ValueError('Matcher traversal did not consume the complete tree')
+        keys.sort()
+        original = self.data[start:self.pos]
+        rebuilt = build_set(keys)
+        if original != rebuilt:
+            raise ValueError('Matcher rebuild differs from original bytes')
+        self.matcher_checks.append({'payload_offset': start, 'serialized_bytes': len(original), 'entries': len(keys), 'exact_binary_roundtrip': True})
+        return keys
+
+    def rule(self, depth: int = 0) -> dict:
+        if depth > 100:
+            raise ValueError('Logical rule nesting exceeds 100')
+        kind = self.byte()
+        if kind == 1:
+            mode = self.byte()
+            if mode not in (0, 1):
+                raise ValueError(f'Unknown logical rule mode: {mode}')
+            children = [self.rule(depth + 1) for _ in range(self.varint())]
+            result = {'type': 'logical', 'mode': 'and' if mode == 0 else 'or', 'rules': children}
+            if self.boolean():
+                result['invert'] = True
+            return result
+        if kind != 0:
+            raise ValueError(f'Unknown rule type: {kind}')
+        result = {}
+        strings = {1: 'network', 3: 'domain_keyword', 4: 'domain_regex', 8: 'source_port_range', 10: 'port_range', 11: 'process_name', 12: 'process_path', 13: 'package_name', 14: 'wifi_ssid', 15: 'wifi_bssid', 17: 'process_path_regex'}
+        uint16s = {0: 'query_type', 7: 'source_port', 9: 'port'}
+        while True:
+            item = self.byte()
+            if item == 255:
+                if self.boolean():
+                    result['invert'] = True
+                return result
+            if item in strings:
+                field = strings[item]
+                value = self.strings()
+            elif item in uint16s:
+                field = uint16s[item]
+                value = [struct.unpack('>H', self.read(2))[0] for _ in range(self.varint())]
+            elif item == 16:
+                field = 'adguard_domain'
+                keys = self.matcher()
+                value = [restore_adguard(key) for key in keys]
+                recovered_keys = sorted(set(encode_adguard(entry) for entry in value))
+                if recovered_keys != keys:
+                    raise ValueError('Recovered AdGuard syntax differs from original matcher keys')
+            elif item == 2:
+                keys = self.matcher()
+                domains: set[str] = set()
+                suffixes: set[str] = set()
+                legacy: set[str] = set()
+                for key in keys:
+                    text = key.decode('utf-8')[::-1]
+                    if text.startswith('\r'):
+                        legacy.add(text[1:])
+                    elif text.startswith('\n'):
+                        suffixes.add(text[1:])
+                    else:
+                        domains.add(text)
+                for text in legacy:
+                    if text.startswith('.') and text[1:] in domains:
+                        domains.remove(text[1:])
+                        suffixes.add(text[1:])
+                    else:
+                        suffixes.add(text)
+                if domains:
+                    result['domain'] = sorted(domains)
+                if suffixes:
+                    result['domain_suffix'] = sorted(suffixes)
+                continue
+            else:
+                raise ValueError(f'Unsupported rule item {item} at payload offset {self.pos - 1}; no fields will be skipped')
+            if field in result:
+                raise ValueError(f'Duplicate rule field: {field}')
+            result[field] = value
+
 def load_rule_set(data: bytes, requested_format: str, name: str, temp_dir: Path,
                   sing_box: Path, index: int) -> tuple[dict[str, Any], str]:
     detected = requested_format
@@ -102,11 +393,16 @@ def load_rule_set(data: bytes, requested_format: str, name: str, temp_dir: Path,
         binary_path = temp_dir / f"source-{index}.srs"
         json_path = temp_dir / f"source-{index}.json"
         binary_path.write_bytes(data)
-        run_sing_box(sing_box, "rule-set", "decompile", str(binary_path), "-o", str(json_path))
         try:
-            document = json.loads(json_path.read_text(encoding="utf-8-sig"))
-        except (OSError, json.JSONDecodeError) as exc:
-            raise BuildError(f"{name}: sing-box did not produce valid source JSON: {exc}") from exc
+            run_sing_box(sing_box, "rule-set", "decompile", str(binary_path), "-o", str(json_path))
+            try:
+                document = json.loads(json_path.read_text(encoding="utf-8-sig"))
+            except (OSError, json.JSONDecodeError) as exc:
+                raise BuildError(f"{name}: sing-box did not produce valid source JSON: {exc}") from exc
+        except BuildError as exc:
+            if "unable to decompile binary AdGuard rules" not in str(exc):
+                raise
+            document = decode_adguard_document(data, name)
     else:
         raise BuildError(f"{name}: format must be auto, json, or srs")
 
